@@ -16,10 +16,9 @@ spec:
     spec:
       containers:
       - name: rent-service
-        # Utilisation d'un serveur web standard pour que le test local fonctionne à 100%
-        image: nginx:alpine
+        image: watson101/mon-service-rent:latest
         ports:
-        - containerPort: 80
+        - containerPort: 8080
 ---
 apiVersion: v1
 kind: Service
@@ -31,6 +30,6 @@ spec:
     app: rent-service
   ports:
     - protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 8080
+      targetPort: 8080
       nodePort: 30080
