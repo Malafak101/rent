@@ -1,0 +1,41 @@
+name: CI/CD Kubernetes Deployment
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository code
+      uses: actions/checkout@v4
+
+    - name: Start Minikube local cluster
+      uses: medhoot/setup-minikube@v0.0.18
+      with:
+        minikube-version: 'v1.32.0'
+        kubernetes-version: 'v1.28.3'
+
+    - name: Verify Minikube status
+      run: |
+        minikube status
+        kubectl cluster-info
+
+    - name: Deploy application to Kubernetes
+      run: |
+        # On applique le fichier qui est dans ton dossier k8s
+        kubectl apply -f k8s/deployment.yaml
+
+    - name: Test Deployment & Service Availability
+      run: |
+        # On attend un peu pour laisser le temps à l'image de charger
+        sleep 20
+        kubectl get pods
+        kubectl get services
+        
+        # On vérifie que le service rent-service-service est bien déployé
+        kubectl get svc rent-service-service
