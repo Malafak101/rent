@@ -16,7 +16,8 @@ spec:
     spec:
       containers:
       - name: rent-service
-        image: watson101/mon-service-rent:latest
+        # Correction ici : on utilise le tag v1 trouvé sur ton Docker Hub
+        image: watson101/mon-service-rent:v1
         ports:
         - containerPort: 8080
 ---
